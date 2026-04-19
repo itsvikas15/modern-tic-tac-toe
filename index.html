@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vikas Tic Tac Toe – a stunning, animated browser game built with HTML, CSS & JavaScript." />
+  <title>Vikas Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark">
+
+  <!-- Animated background particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+  <div class="bg-watermark">VIKAS<br>VIKAS</div>
+
+  <div class="wrapper">
+
+    <!-- Theme Toggle -->
+    <div class="theme-container">
+      <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Theme">
+        <span id="themeToggleIcon">☀️</span>
+      </button>
+    </div>
+
+    <div class="wallets-container">
+      <div id="walletDisplay" class="wallet-display hidden">
+        <span class="wallet-icon">🪙</span>
+        <span id="walletBalance">1000</span>
+      </div>
+      <div id="cashWalletDisplay" class="wallet-display cash-wallet hidden">
+        <span class="wallet-icon">💵</span>
+        <span id="cashWalletBalance">₹0</span>
+      </div>
+    </div>
+
+    <!-- ── HEADER ── -->
+    <header class="header">
+      <h1 class="logo">
+        <span class="logo-x">Tic</span>
+        <span class="logo-dot">·</span>
+        <span class="logo-o">Tac</span>
+      </h1>
+      <p class="tagline">Vikas Tic Tac Toe</p>
+    </header>
+
+    <!-- ── MODE SELECTION SCREEN ── -->
+    <section class="screen" id="modeScreen">
+      <h2 class="screen-title">Choose Mode</h2>
+      <div class="mode-cards">
+        <button class="mode-card" id="btnPvP">
+          <span class="mode-icon">👥</span>
+          <span class="mode-label">Player vs Player</span>
+          <span class="mode-desc">Challenge a friend locally</span>
+        </button>
+        <button class="mode-card" id="btnPvC">
+          <span class="mode-icon">🤖</span>
+          <span class="mode-label">Player vs CPU</span>
+          <span class="mode-desc">Beat the unbeatable AI</span>
+        </button>
+        <button class="mode-card" id="btnOnline">
+          <span class="mode-icon">🌐</span>
+          <span class="mode-label">Play Online</span>
+          <span class="mode-desc">Virtual Coins</span>
+        </button>
+        <button class="mode-card" id="btnCashMode">
+          <span class="mode-icon">💸</span>
+          <span class="mode-label">Cash Match</span>
+          <span class="mode-desc">Play for Real Cash</span>
+        </button>
+      </div>
+
+      <!-- Player Names -->
+      <div class="name-inputs">
+        <div class="name-field">
+          <label class="name-label x-color" for="inputNameX">✕ Player 1</label>
+          <input
+            type="text"
+            id="inputNameX"
+            class="name-input"
+            placeholder="Enter name…"
+            maxlength="14"
+            autocomplete="off"
+          />
+        </div>
+        <div class="name-field" id="nameFieldO">
+          <label class="name-label o-color" for="inputNameO">◯ Player 2</label>
+          <input
+            type="text"
+            id="inputNameO"
+            class="name-input"
+            placeholder="Enter name…"
+            maxlength="14"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <!-- Difficulty (shown only in PvC) -->
+      <div class="difficulty-row hidden" id="difficultyRow">
+        <span class="diff-label">Difficulty:</span>
+        <div class="diff-btns">
+          <button class="diff-btn active" id="diffEasy" data-diff="easy">Easy</button>
+          <button class="diff-btn" id="diffMedium" data-diff="medium">Medium</button>
+          <button class="diff-btn" id="diffHard" data-diff="hard">Hard</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btnStart">▶ Start Game</button>
+    </section>
+
+    <!-- ── ONLINE LOBBY SCREEN (Create / Join Room) ── -->
+    <section class="screen hidden" id="lobbyScreen">
+      <h2 class="screen-title">Online Multiplayer</h2>
+      
+      <div class="lobby-card">
+        <h3 class="lobby-subtitle">Your Name</h3>
+        <input type="text" id="inputLobbyName" class="name-input" placeholder="Enter your name…" maxlength="14" autocomplete="off" />
+        
+        <h3 class="lobby-subtitle" style="margin-top: 15px;">Bet Amount (Coins)</h3>
+        <input type="number" id="inputBetAmount" class="name-input" placeholder="e.g. 100" min="10" value="100" autocomplete="off" />
+
+        <div class="lobby-actions" style="margin-top: 10px;">
+          <button class="btn-primary" id="btnCreateRoom">Create Room</button>
+          
+          <div class="divider"><span>OR</span></div>
+          
+          <input type="text" id="inputRoomCode" class="name-input" placeholder="Enter 4-Digit Code" maxlength="4" autocomplete="off" />
+          <button class="btn-primary" id="btnJoinRoom">Join Room</button>
+        </div>
+      </div>
+      
+      <button class="btn-secondary" id="btnLobbyBack">⌂ Back to Menu</button>
+    </section>
+
+    <!-- ── CASH LOBBY SCREEN (Create / Join Cash Room) ── -->
+    <section class="screen hidden" id="cashLobbyScreen">
+      <h2 class="screen-title" style="color: #4ade80;">Cash Match</h2>
+      
+      <div class="lobby-card">
+        <button class="btn-primary" id="btnDepositFunds" style="margin-bottom: 15px; background: linear-gradient(135deg, #10b981, #059669);">+ Add Funds via UPI/Card</button>
+        <div class="divider"><span>PLAY</span></div>
+
+        <h3 class="lobby-subtitle" style="margin-top: 10px;">Your Name</h3>
+        <input type="text" id="inputCashName" class="name-input" placeholder="Enter your name…" maxlength="14" autocomplete="off" />
+        
+        <h3 class="lobby-subtitle" style="margin-top: 15px;">Bet Amount (₹)</h3>
+        <input type="number" id="inputCashBetAmount" class="name-input" placeholder="e.g. 50" min="10" value="50" autocomplete="off" />
+
+        <div class="lobby-actions" style="margin-top: 10px;">
+          <button class="btn-primary" id="btnCreateCashRoom" style="background: linear-gradient(135deg, #10b981, #059669);">Create Cash Room</button>
+          
+          <div class="divider"><span>OR</span></div>
+          
+          <input type="text" id="inputCashRoomCode" class="name-input" placeholder="Enter 4-Digit Code" maxlength="4" autocomplete="off" />
+          <button class="btn-primary" id="btnJoinCashRoom" style="background: linear-gradient(135deg, #10b981, #059669);">Join Cash Room</button>
+        </div>
+      </div>
+      
+      <button class="btn-secondary" id="btnCashLobbyBack">⌂ Back to Menu</button>
+    </section>
+
+    <!-- ── WAITING OVERLAY (For Host) ── -->
+    <div class="overlay hidden" id="waitingOverlay">
+      <div class="result-card">
+        <h2 class="result-title">Waiting...</h2>
+        <p class="result-sub">Share this Room Code with your friend:</p>
+        <div class="room-code-display" id="displayRoomCode">----</div>
+        <button class="btn-secondary" id="btnCancelRoom" style="margin-top:20px;">Cancel</button>
+      </div>
+    </div>
+
+    <!-- ── GAME SCREEN ── -->
+    <section class="screen hidden" id="gameScreen">
+
+      <!-- Score bar -->
+      <div class="scorebar">
+        <div class="score-card" id="scoreX">
+          <span class="score-symbol x-color">X</span>
+          <span class="score-name" id="nameX">Player 1</span>
+          <span class="score-points" id="pointsX">0</span>
+        </div>
+        <div class="score-card draws">
+          <span class="score-symbol draw-color">~</span>
+          <span class="score-name">Draws</span>
+          <span class="score-points" id="pointsDraw">0</span>
+        </div>
+        <div class="score-card" id="scoreO">
+          <span class="score-symbol o-color">O</span>
+          <span class="score-name" id="nameO">Player 2</span>
+          <span class="score-points" id="pointsO">0</span>
+        </div>
+      </div>
+
+      <!-- Turn indicator -->
+      <div class="turn-indicator" id="turnIndicator">
+        <span id="turnText">Player 1's Turn</span>
+        <span class="turn-mark" id="turnMark">✕</span>
+      </div>
+
+      <!-- Board -->
+      <div class="board" id="board" role="grid" aria-label="Tic Tac Toe Board">
+        <div class="cell" id="cell-0" role="gridcell" tabindex="0" aria-label="Cell 1"></div>
+        <div class="cell" id="cell-1" role="gridcell" tabindex="0" aria-label="Cell 2"></div>
+        <div class="cell" id="cell-2" role="gridcell" tabindex="0" aria-label="Cell 3"></div>
+        <div class="cell" id="cell-3" role="gridcell" tabindex="0" aria-label="Cell 4"></div>
+        <div class="cell" id="cell-4" role="gridcell" tabindex="0" aria-label="Cell 5"></div>
+        <div class="cell" id="cell-5" role="gridcell" tabindex="0" aria-label="Cell 6"></div>
+        <div class="cell" id="cell-6" role="gridcell" tabindex="0" aria-label="Cell 7"></div>
+        <div class="cell" id="cell-7" role="gridcell" tabindex="0" aria-label="Cell 8"></div>
+        <div class="cell" id="cell-8" role="gridcell" tabindex="0" aria-label="Cell 9"></div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="action-row">
+        <button class="btn-secondary" id="btnRestart">↺ Restart Round</button>
+        <button class="btn-secondary" id="btnMenu">⌂ Main Menu</button>
+      </div>
+    </section>
+
+    <!-- ── RESULT OVERLAY ── -->
+    <div class="overlay hidden" id="resultOverlay">
+      <div class="result-card" id="resultCard">
+        <div class="result-emoji" id="resultEmoji">🎉</div>
+        <h2 class="result-title" id="resultTitle">Player 1 Wins!</h2>
+        <p class="result-sub" id="resultSub">Amazing game!</p>
+        <p class="result-bet hidden" id="resultBetText"></p>
+        <div class="result-actions">
+          <button class="btn-primary" id="btnPlayAgain">Play Again</button>
+          <button class="btn-secondary" id="btnResultMenu">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MOCK DEPOSIT OVERLAY ── -->
+    <div class="overlay hidden" id="depositOverlay">
+      <div class="result-card" style="max-width: 380px;">
+        <h2 class="result-title" style="color: #10b981; background: none; -webkit-text-fill-color: #10b981; font-size: 1.5rem;">Online Payment</h2>
+        <p class="result-sub">Enter amount to add via Razorpay (₹)</p>
+
+        <input type="number" id="inputDepositAmount" class="name-input" placeholder="Enter amount to add (₹)" value="500" min="50" step="50" style="margin-bottom: 15px;" />
+        
+        <div class="result-actions">
+          <button class="btn-primary" id="btnConfirmDeposit" style="background: linear-gradient(135deg, #10b981, #059669); padding: 12px 24px;">Pay Securely</button>
+          <button class="btn-secondary" id="btnCancelDeposit" style="padding: 12px 24px;">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
